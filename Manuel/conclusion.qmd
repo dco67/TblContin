@@ -1,0 +1,7 @@
+# Conclusion {.unnumbered}
+
+Sur *Cheveux et yeux*, vous avez commencé par choisir le dénominateur d’un pourcentage. Vous avez ensuite mesuré l’écart à la référence d’indépendance, calculé le gain d’une règle de classement et comparé les profils dans un espace factoriel. Le test d’indépendance a donné une portée inférentielle à l’écart global. Le modèle log-linéaire a montré quels effectifs sont ajustés lorsqu’on ajoute le terme d’association.
+
+Le tableau *Arthrite* a servi à préciser la portée d’une comparaison. Comparer les fréquences *Aucune* et *Marquée* à l’intérieur d’un traitement, comparer ces fréquences après regroupement des traitements et comparer les deux traitements demandent de définir trois objets différents.
+
+Dans l’étude de synthèse, le choix de la méthode partait de la question posée et du périmètre du tableau. Pour réutiliser cette démarche avec vos données, vérifiez d’abord la source et les dénominateurs, choisissez la sortie qui répond à la question, puis qualifiez la portée de votre conclusion.\n

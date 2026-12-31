@@ -1,0 +1,31 @@
+# Préface {.unnumbered}
+
+**Application** : [shiny.dcstats.org/TblContin](https://shiny.dcstats.org/TblContin/){target="_blank"}
+
+Un tableau de contingence rassemble des observations selon deux variables catégorielles. Avec le tableau *Cheveux et yeux*, on peut demander si les yeux bleus sont plus fréquents chez les étudiants aux cheveux blonds, quels profils de couleurs d’yeux se ressemblent ou si les écarts observés sont compatibles avec l’indépendance. Les effectifs de départ sont les mêmes. Chaque question appelle une lecture différente.
+
+Ce livre accompagne l’application Shiny **Un même tableau, plusieurs questions**. La barre latérale permet de choisir les données et de passer d’une question à l’autre. Pour revenir aux nombres qui fondent une conclusion, dépliez **Voir le tableau d’effectifs actif**. Le manuel donne les calculs et les formulations qui permettent de refaire la démarche avec un autre tableau.
+
+## Objectifs d’apprentissage
+
+À la fin du manuel, vous devriez pouvoir :
+
+- reconnaître la question à laquelle répond une sortie de l’atelier et préciser sa portée
+- construire ou importer un tableau d’effectifs et vérifier que ses marges correspondent aux données attendues
+- distinguer un profil dans une strate d’un profil obtenu après regroupement
+- choisir le dénominateur d’un pourcentage et expliquer le sens d’un effectif attendu, d’un résidu et d’une contribution au khi-deux
+- interpréter les indices d’association et distinguer coordonnées, contributions et cos² sur une carte factorielle
+- interpréter un test d’indépendance, comparer les effectifs de deux modèles et préciser la portée d’un contraste ANOFA
+- rédiger une conclusion descriptive qui nomme les catégories et s’appuie sur des chiffres vérifiables.
+
+## Le tableau fil rouge
+
+Le jeu intégré **Cheveux et yeux** croise la couleur des cheveux et celle des yeux chez 592 étudiants. On y reviendra tout au long du livre. Dans une de ses cases, **94 étudiants ont les cheveux blonds et les yeux bleus**. On peut rapporter cet effectif aux **127** étudiants aux cheveux blonds, aux **215** étudiants aux yeux bleus ou aux **592** étudiants. Ces trois dénominateurs délimitent trois ensembles de comparaison.
+
+**Arthrite** sert ici à pratiquer les formats d’import sur des données d’exercice. Au chapitre 9, le jeu intégré de 84 patients sert à apprendre l’ANOFA et les contrastes. **Admissions à Berkeley** sert à comparer un tableau regroupé aux tableaux de chaque département. Le chapitre 2 fournit les effectifs détaillés à importer.
+
+## Comment travailler avec ce manuel
+
+Ouvrez l’application à côté du manuel. Dans chaque chapitre, commencez par la question posée, réalisez la manipulation, puis essayez d’écrire une phrase à partir de la sortie. Consultez ensuite le corrigé. Le texte indique les libellés utilisés dans l’atelier, y compris les noms anglais du jeu *Cheveux et yeux*. Dans ce jeu, **Brown** désigne les cheveux bruns sur l’axe des cheveux et les yeux bruns sur l’axe des yeux.
+
+Cette édition comprend dix chapitres. Les trois premiers couvrent le choix de la question, la préparation des données et la lecture des profils. Les trois suivants abordent les indices d’association et les cartes factorielles. Le troisième bloc traite des tests d’indépendance, des modèles log-linéaires et de l’ANOFA. Le chapitre 10 réunit ces méthodes dans une étude de cas et propose un transfert à un tableau stratifié.\n

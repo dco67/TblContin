@@ -1,0 +1,34 @@
+# Tester l’indépendance {#sec-tests}
+
+## De l’écart observé à la question inférentielle
+
+Dans les chapitres précédents, les écarts à l’indépendance décrivaient le tableau. Le test pose une question supplémentaire : sous l’hypothèse d’indépendance, quelle serait la probabilité d’obtenir un écart au moins aussi grand que celui observé? Une valeur *p* se lit avec l’hypothèse, les conditions de collecte et la méthode de calcul qui la définissent.
+
+Dans **Cheveux et yeux**, l’hypothèse nulle stipule que la couleur des cheveux et celle des yeux sont indépendantes dans la population visée. Sous cette hypothèse, les profils de couleur des yeux sont identiques dans les différents groupes de cheveux. Dans l’échantillon, ils peuvent encore différer par fluctuation. La démarche suppose notamment que les observations soient indépendantes et que le plan de collecte justifie l’inférence envisagée.
+
+## Lire les deux statistiques de l’atelier
+
+Ouvrez **Indépendance? · Tests**. Les statistiques de Pearson et du rapport de vraisemblance comparent les mêmes effectifs observés $O$ aux mêmes attendus $E$. Pearson additionne $(O-E)^2/E$ pour toutes les cases. Le rapport de vraisemblance additionne $2O\log(O/E)$, avec un terme nul lorsque $O=0$. Le logarithme est naturel. La somme du second calcul donne $G^2$.
+
+| Sortie pour Cheveux et yeux | Statistique | Degrés de liberté | Valeur *p* affichée |
+|:---|---:|---:|:---|
+| Khi-deux de Pearson, non corrigé | 138,29 | 9 | < 0,001 |
+| Rapport de vraisemblance | 146,44 | 9 | < 0,001 |
+
+Les degrés de liberté valent $(4-1)(4-1)=9$. Une fois les marges fixées, neuf cases peuvent être choisies librement, et les marges déterminent les autres. Pour chaque statistique, l’application calcule la probabilité en queue supérieure de la loi du khi-deux à 9 degrés de liberté. La distribution de référence est une **approximation**.
+
+Ouvrez **D’où viennent les deux statistiques?**. La contribution de *Blond × Blue* au khi-deux de Pearson reste **49,70**. Elle aide à expliquer d’où vient l’écart global. La valeur *p* affichée porte sur le tableau entier. Elle ne constitue pas une valeur *p* propre à cette case.
+
+## Examiner les attendus avant de conclure
+
+Pour *Cheveux et yeux*, le plus petit attendu est **7,68** et aucune des 16 cases n’a un attendu inférieur à 5. L’atelier invite à la prudence lorsqu’au moins un attendu est inférieur à 1 ou lorsque plus de 20 % des attendus sont inférieurs à 5. Ce diagnostic concerne les **attendus**, même si certaines cases observées contiennent zéro ou très peu d’observations. Il renseigne sur l’approximation statistique. L’indépendance des observations se juge à partir de la collecte.
+
+Importez **petits-effectifs.csv**, en **Tableau d’effectifs** avec le point-virgule. Dans les deux groupes, le nombre total vaut 10. Le tableau d’indépendance prévoit **2,5** réponses *Oui* et **7,5** réponses *Non* dans chaque groupe. Deux des quatre attendus sont donc sous 5. Notez le message de prudence dans **Tests**. Un test exact ou un calcul par simulation peut être envisagé selon le plan d’étude. Les valeurs *p* affichées dans cette vue proviennent de l’approximation du khi-deux.
+
+## Rédiger la conclusion
+
+Une conclusion complète associe décision, portée et description. Par exemple : « Sous les conditions du test, le khi-deux de Pearson non corrigé conduit à rejeter l’hypothèse d’indépendance au seuil de 5 %, $\chi^2(9)=138{,}29$, *p* < 0,001. Dans le tableau, les yeux bleus représentent 74,0 % du profil des cheveux blonds et 18,5 % du profil des cheveux noirs. »
+
+Une valeur *p* au-dessus du seuil conduit à **ne pas rejeter** l’hypothèse. L’ampleur de l’association se lit au moyen du V de Cramér (**0,279** ici) et des écarts entre profils. La valeur *p* dépend notamment de l’effectif et ne quantifie pas l’ampleur du contraste.
+
+**Exercice 7.** Avec *petits-effectifs.csv*, relevez les attendus, expliquez l’avertissement et rédigez une phrase sur les écarts observés. Revenez à *Cheveux et yeux* et précisez à quelle hypothèse répond le *p* < 0,001. [Voir le corrigé](corriges.qmd#corrige-7).

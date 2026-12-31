@@ -1,0 +1,42 @@
+# Lire une carte d’AFC {#sec-afc}
+
+## Des profils à un espace de comparaison
+
+Dans **Cheveux et yeux**, comparez d’abord *Black* et *Blond* sous **Profils**. Les yeux bleus pèsent 18,5 % dans le premier profil et 74,0 % dans le second. L’AFC résume les différences entre **tous** les profils à la fois, en tenant compte des fréquences marginales. Elle compare les profils à l’aide de la distance du khi-deux. À écart de proportion égal, une catégorie rare dans la marge pèse davantage dans cette distance qu’une catégorie fréquente.
+
+Ouvrez **Quels profils se ressemblent? · AFC**. Les lignes et les colonnes constituent deux familles de points. Le centre correspond au profil moyen pondéré de chaque famille. Un point éloigné du centre a un profil plus atypique sur les axes regardés. Près du centre du plan, vérifiez le cos² avant de conclure que le profil est proche de la moyenne dans l’espace complet.
+
+## Lire les deux premiers axes
+
+Le tableau a trois axes non nuls. Leur inertie totale est égale au khi-deux de Pearson non corrigé divisé par l’effectif. Ici, **138,29 / 592 ≈ 0,2336**. L’axe 1 porte **89,37 %** de cette inertie, l’axe 2 en porte **9,51 %** et l’axe 3, **1,11 %**. Le plan 1–2 restitue **98,89 %** de l’inertie totale. Ce pourcentage décrit la qualité globale de la réduction, tandis que les cos² décrivent la qualité pour chaque point.
+
+![Carte AFC de Cheveux et yeux sur les axes 1 et 2.](figures/afc.png){width=82%}
+
+Sur l’axe 1, les cheveux blonds et noirs occupent les extrémités opposées parmi les points-lignes. Les yeux bleus et bruns occupent les extrémités opposées parmi les points-colonnes. Confirmez la lecture dans le tableau. Les yeux bleus sont fréquents dans le profil *Blond*, et les yeux bruns représentent 63,0 % du profil *Black* contre 5,5 % du profil *Blond*. Une inversion complète de l’axe changerait les signes des coordonnées et conserverait ces oppositions.
+
+Les distances se lisent **entre points d’une même famille**. Dans la carte de l’atelier, les deux familles sont portées en coordonnées principales. Même si un point-ligne et un point-colonne apparaissent proches, leur distance graphique ne mesure pas l’association d’une case. Pour interpréter leur correspondance, consultez le profil ou le résidu associé.
+
+## Distinguer coordonnée, contribution et cos²
+
+Dépliez **Inertie, contributions et cos²**. Dans le tableau des lignes, retrouvez les catégories suivantes. Les signes des coordonnées correspondent à la carte reproduite ici. L’orientation peut varier selon le calcul.
+
+| Cheveux | Coordonnée axe 1 | Contribution à l’axe 1 | Cos² sur le plan 1–2 |
+|:---|---:|---:|---:|
+| Black | −0,505 | 22,25 % | 0,990 |
+| Brown | −0,148 | 5,09 % | 0,906 |
+| Red | −0,130 | 0,96 % | 0,945 |
+| Blond | +0,835 | 71,70 % | 1,000 |
+
+La **coordonnée** donne une position signée. La **contribution** indique la part de l’inertie de l’axe attribuable au point. Elle tient compte de l’éloignement sur l’axe et de la masse de la catégorie. Les contributions d’une même famille totalisent 100 % par axe. Le **cos²** sur le plan mesure la fraction de la distance au centre, au carré, représentée par ce plan. Dans la dernière ligne, **1,000** est une valeur arrondie.
+
+*Red* contribue peu à l’axe 1. Sa coordonnée verticale, −0,320, est beaucoup plus éloignée du centre que sa coordonnée horizontale. Sur l’axe 2, *Red* représente **55,13 %** de la contribution des lignes. *Green* représente **55,91 %** de la contribution des colonnes. Pour comprendre cet axe, vérifiez notamment combien d’yeux verts on observe chez les étudiants aux cheveux roux, puis comparez cet effectif à l’attendu.
+
+## Passer d’un plan à un axe
+
+Choisissez **Carte sur un axe** dans **Axe vertical**, en gardant l’axe 1 à l’horizontale. Comparez le cos² de *Red* à celui du plan précédent. Il passe de **0,945** sur le plan à **0,133** sur l’axe 1 seul. Le second axe est donc important pour représenter ce profil même s’il explique une part bien plus petite de l’inertie globale.
+
+Passez à **Arthrite**. Le tableau 2 × 3 fournit **un seul axe**. L’application dessine les modalités de traitement et d’amélioration sur deux rangées. Seule leur position horizontale est factorielle. Les profils du tableau donnent **16,3 %** d’amélioration marquée sous placebo et **51,2 %** sous traitement dans les données affichées.
+
+![AFC à un seul axe pour le tableau Arthrite.](figures/arthrite.png){width=82%}
+
+**Exercice 5.** Sur *Cheveux et yeux*, expliquez pourquoi *Red* est un exemple de point bien représenté sur le plan 1–2 mais peu utile à la construction de l’axe 1. Refaites la lecture avec l’axe 1 seul, puis vérifiez le sens de l’axe 2 à partir de la case *Red × Green*. [Voir le corrigé](corriges.qmd#corrige-5).

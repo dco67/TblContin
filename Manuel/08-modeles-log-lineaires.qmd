@@ -1,0 +1,27 @@
+# Comparer des modèles log-linéaires {#sec-loglin}
+
+## Modéliser les effectifs des cases
+
+Gardez **Cheveux et yeux** et ouvrez **Quel modèle? · Log-linéaire**. Dans un modèle log-linéaire, on décrit le logarithme des effectifs moyens par des termes associés aux catégories de lignes et de colonnes. Cela donne des effets multiplicatifs sur l’échelle des effectifs. Les deux variables ont des rôles symétriques dans cette formulation.
+
+Le **modèle d’indépendance** contient un terme pour la ligne et un pour la colonne. Ses effectifs ajustés sont les attendus obtenus à partir des marges. Le **modèle saturé** ajoute le terme ligne × colonne. Il peut reproduire chaque effectif observé. Les écarts entre ses ajustements et les observations sont donc nuls par construction.
+
+## Comparer les cases avant la déviance
+
+Examinez **Effectifs ajustés par le modèle d’indépendance**, puis dépliez **Effectifs ajustés par le modèle saturé**.
+
+| Case | Observé | Ajusté sous l’indépendance | Ajusté dans le modèle saturé |
+|:---|---:|---:|---:|
+| Blond × Blue | 94 | 46,12 | 94 |
+| Blond × Brown | 7 | 47,20 | 7 |
+| Red × Green | 14 | 7,68 | 14 |
+
+Sous l’indépendance, l’effectif ajusté pour *Blond × Blue* est trop bas par rapport au compte observé. Pour *Blond × Brown*, il est trop élevé. Dans le modèle saturé, les deux écarts disparaissent. Ce changement montre ce que le terme d’association permet de reproduire dans ces données.
+
+## Retrouver le test du rapport de vraisemblance
+
+La déviance résiduelle compare l’ajustement d’un modèle au modèle saturé. Dans cet atelier, la déviance du modèle d’indépendance est **146,44**, et celle du saturé est **0**. La réduction de déviance vaut donc **146,44** sur **9 degrés de liberté**. C’est le même $G^2$ et la même comparaison globale que dans **Indépendance? · Tests**, avec *p* < 0,001. Les deux vues permettent de lire la comparaison sous deux angles : sa portée inférentielle et les effectifs que les modèles ajustent.
+
+Le modèle saturé atteint un ajustement exact parce qu’il dispose de tous les termes nécessaires. Cette propriété seule ne renseigne pas sur sa capacité à prévoir d’autres données. Dans un tableau à deux variables, la comparaison porte sur la présence ou l’absence du terme d’association. Avec une troisième variable, l’atelier permet de changer de strate. Un modèle simultané à trois variables, avec interactions entre ces variables, demanderait une autre analyse.
+
+**Exercice 8.** Passez à **Arthrite**. Pour *Traitement × Marquée*, calculez l’attendu sous l’indépendance à partir des marges. Donnez l’ajustement saturé, puis retrouvez dans **Tests** la statistique qui correspond à la réduction de déviance. [Voir le corrigé](corriges.qmd#corrige-8).

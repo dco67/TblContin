@@ -1,0 +1,73 @@
+# Lire les profils et localiser les écarts {#sec-profils}
+
+## Une case et trois dénominateurs
+
+Choisissez **Cheveux et yeux** comme source et ouvrez **Où sont les écarts? · Profils**. Dépliez d’abord le tableau actif. Les données de cet exemple sont aussi fournies dans **cheveux-et-yeux.csv**. [Documentation de HairEyeColor dans R](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html)
+
+| Cheveux | Brown | Blue | Hazel | Green | Total |
+|:--------|------:|-----:|------:|------:|------:|
+| Black | 68 | 20 | 15 | 5 | 108 |
+| Brown | 119 | 84 | 54 | 29 | 286 |
+| Red | 26 | 17 | 14 | 14 | 71 |
+| Blond | 7 | 94 | 10 | 16 | 127 |
+| Total | 220 | 215 | 93 | 64 | 592 |
+
+L’effectif **94** renseigne sur la fréquence de la combinaison *Blond × Blue*. Pour passer à une proportion, choisissez l’ensemble de référence d’après votre question.
+
+| Question | Ensemble de référence | Calcul |
+|:---------|:----------------------|:-------|
+| Parmi les étudiants aux cheveux blonds, quelle part a les yeux bleus? | Les 127 étudiants de la ligne *Blond*. | 94 / 127 = 74,0 % |
+| Parmi les étudiants aux yeux bleus, quelle part a les cheveux blonds? | Les 215 étudiants de la colonne *Blue*. | 94 / 215 = 43,7 % |
+| Quelle part des étudiants a les cheveux blonds et les yeux bleus? | Les 592 étudiants du tableau. | 94 / 592 = 15,9 % |
+
+Les deux premiers pourcentages sont **conditionnels**. Le troisième décrit une proportion **conjointe**, que vous pouvez calculer à partir du tableau d’effectifs actif. Relevez la formulation « parmi » dans les deux premières questions. Elle désigne la ligne ou la colonne dont le total sert de dénominateur.
+
+## Comparer deux profils
+
+Dans **Profils en ligne**, chaque ligne totalise 100 % à l’arrondi près. Dans **Comparer deux profils**, sélectionnez **Black** et **Blond**. Les deux profils ont des effectifs différents. Les pourcentages permettent de comparer la part occupée par chaque couleur d’yeux dans son propre groupe.
+
+![Couleurs d’yeux dans les profils Black et Blond affichés par l’atelier.](figures/profils.png){width=85%}
+
+Les yeux bleus représentent **18,5 %** du profil *Black* et **74,0 %** du profil *Blond*. L’écart est de **55,5 points de pourcentage** après arrondissement. L’application repère la catégorie où l’écart absolu est le plus grand parmi les deux profils sélectionnés. Si vous changez de profils, le commentaire se recalcule.
+
+Formulation possible : « Dans ce tableau, les yeux bleus sont plus fréquents chez les étudiants aux cheveux blonds (74,0 %) que chez ceux aux cheveux noirs (18,5 %). » La phrase nomme les deux groupes et conserve le dénominateur implicite de chaque profil.
+
+## Construire la référence d’indépendance
+
+Choisissez **Effectifs attendus**. Le tableau de référence conserve les totaux des lignes et des colonnes. Sous l’indépendance, la part de la colonne *Blue* vaut $215/592$ dans chaque ligne. Dans la ligne *Blond*, qui compte 127 étudiants, cela donne
+
+$$
+E_{\mathrm{Blond,Blue}}
+= 127 \times \frac{215}{592}
+= 46{,}12.
+$$
+
+En général, on calcule l’attendu d’une case en multipliant le total de sa ligne par le total de sa colonne, puis en divisant par le total général. Les attendus peuvent être décimaux. Ils décrivent une répartition de référence que l’on compare aux effectifs observés.
+
+Vérifiez la logique du calcul dans la case *Blond × Brown*. L’attendu vaut environ **47,20**, car 220 des 592 étudiants ont les yeux bruns. L’effectif observé est **7**. Les deux cases mettent en évidence des écarts dans des directions opposées au sein du même profil.
+
+## Du résidu à la contribution
+
+Choisissez **Résidus de Pearson**. Le résidu rapporte l’écart signé $O-E$ à la racine carrée de l’attendu. Pour *Blond × Blue*,
+
+$$
+r = \frac{94 - 46{,}12}{\sqrt{46{,}12}}
+\approx +7{,}05.
+$$
+
+Le signe positif indique un excès par rapport à la référence. Un signe négatif indique un déficit. Pour *Blond × Brown*, le résidu vaut environ **−5,85**.
+
+On élève les résidus au carré pour mesurer leur contribution à l’écart global. La case *Blond × Blue* contribue **49,70** sur un total de **138,29**, soit environ **35,9 %**. La case *Blond × Brown* contribue **34,23**. Le carré mesure la contribution, tandis que le signe du résidu donne le sens de l’écart. Les contributions sont calculées à partir des nombres non arrondis. [Documentation de la fonction chisq.test](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html)
+
+| Case | Observé | Attendu | Résidu | Contribution au khi-deux |
+|:-----|--------:|--------:|-------:|------------------------:|
+| Blond × Blue | 94 | 46,12 | +7,05 | 49,70 |
+| Blond × Brown | 7 | 47,20 | −5,85 | 34,23 |
+
+L’encadré sous le tableau indique la case qui contribue le plus. Cette case dépend du tableau actif, alors que le plus grand contraste **entre les deux profils sélectionnés** dépend des groupes choisis. Les deux recherches peuvent conduire à des catégories différentes.
+
+Pour une lecture descriptive, dites « davantage » ou « moins que dans le tableau d’indépendance ». Un jugement sur la significativité de l’écart global se formule à partir de la vue **Tests**. Tester une case en particulier demanderait une démarche inférentielle adaptée à cette comparaison.
+
+## Exercice de transfert
+
+**Exercice 3.** Partagez votre lecture de *Black × Brown* en trois étapes. Calculez le pourcentage en ligne, puis l’attendu de cette case et son résidu. Répondez enfin à la question « En quoi le profil des étudiants aux cheveux noirs diffère-t-il de la répartition d’ensemble pour les yeux bruns? ». Rédigez une phrase descriptive. [Voir le corrigé](corriges.qmd#corrige-3).

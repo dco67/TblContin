@@ -1,0 +1,48 @@
+# Lire une ANOFA et construire un contraste {#sec-anofa}
+
+## Commencer par les effectifs et leur dénominateur
+
+Choisissez **Arthrite → Quelles fréquences comparer? · ANOFA**. Le tableau compte 43 patients sous placebo et 41 sous traitement. Les catégories de l’amélioration sont **Aucune**, **Légère** et **Marquée**.
+
+![Effectifs observés dans le tableau Arthrite.](figures/anofa.png){width=85%}
+
+La case *Traitement × Marquée* compte **21** patients. La vue **Proportions et intervalles à 95 %** rapporte ce nombre à **84**, le total de toutes les cases, soit **25,0 %**. Les intervalles binomiaux sont calculés par case pour cette part du total. La part d’améliorations marquées **parmi les patients traités** est **21/41 = 51,2 %** et se lit dans **Profils en ligne**. La part correspondante sous placebo est **7/43 = 16,3 %**.
+
+## Lire les effets et les effets simples
+
+Dépliez **Table de l’ANOFA**. L’ANOFA utilise une statistique de rapport de vraisemblance pour décomposer les écarts de fréquences. La table distingue les effets marginaux des lignes et des colonnes et leur interaction. L’effet marginal de ligne compare ici les totaux de groupes **43** et **41**. L’effet marginal de colonne concerne la distribution d’ensemble de l’amélioration, dont les effectifs sont **42**, **14** et **28**. L’interaction examine le lien entre les deux variables. [Présentation de l’ANOFA par Laurencelle et Cousineau](https://doi.org/10.20982/tqmp.19.2.p173)
+
+| Terme affiché | Question examinée | G brut | G corrigé | Valeur *p* affichée |
+|:---|:---|---:|---:|---:|
+| Ligne | Les effectifs marginaux de traitement sont-ils égaux? | 0,048 | 0,047 | 0,827755 |
+| Colonne | Les effectifs marginaux d’amélioration sont-ils égaux? | 14,651 | 14,536 | 0,000698 |
+| Ligne:Colonne | Le traitement et l’amélioration sont-ils indépendants? | 13,530 | 13,076 | 0,001448 |
+
+Le **G brut** de l’interaction rejoint le $G^2$ du modèle d’indépendance vu au chapitre 8. La colonne **Gcorrected** applique une correction et la valeur *p* de la table ANOFA correspond à ce calcul corrigé. Dans la vue **Tests**, la valeur *p* associée au $G^2$ brut de ce tableau vaut environ **0,001154**.
+
+Dépliez **Effets simples**. **Colonne | Placebo** examine la répartition des trois catégories d’amélioration parmi les patients sous placebo. **Colonne | Traitement** fait la même chose parmi les patients traités. Cette lecture globale de chaque profil peut être suivie d’une comparaison plus ciblée.
+
+## Comparer deux fréquences à l’intérieur d’un traitement
+
+Dans **Distribution à comparer**, sélectionnez **Amélioration pour chaque niveau de Traitement**. Vérifiez l’ordre affiché, puis entrez **1, 0, -1** et cliquez sur **Calculer le contraste**. Le premier poids sélectionne *Aucune*, le troisième sélectionne *Marquée* et le poids nul écarte *Légère* de cette comparaison. La somme des poids vaut zéro.
+
+| Groupe | Aucune | Légère | Marquée | Écart Aucune moins Marquée | G corrigé | Valeur *p* |
+|:---|---:|---:|---:|---:|---:|---:|
+| Placebo | 29 | 7 | 7 | +22 | 14,22 | 0,000163 |
+| Traitement | 13 | 7 | 21 | −8 | 1,87 | 0,171508 |
+
+L’écart signé est donné ici par les effectifs et les poids. Le G est non négatif. Sous placebo, l’absence d’amélioration domine l’amélioration marquée et le contraste conduit à rejeter l’égalité au seuil de 5 %. Sous traitement, l’écart observé s’inverse et la valeur *p* ne conduit pas à rejeter l’égalité à ce seuil.
+
+Choisissez ensuite **Amélioration – marginale** et gardez les mêmes coefficients. On compare alors **42** absences d’amélioration à **28** améliorations marquées, en regroupant les traitements. La sortie donne un G corrigé d’environ **2,797** et une valeur *p* de **0,09445**. Le regroupement change la question et les effectifs comparés.
+
+::: {.callout-note title="🖥️ Pour expérimenter : ANOFA"}
+L'application [ANOFA](https://shiny.dcstats.org/simANOFA/){target="_blank"} étend cette analyse aux plans de **un à quatre facteurs**. Dans l'onglet **Données**, simulez un plan ou importez un tableau d'effectifs, une ligne par cellule. L'onglet **Analyse** donne le tableau ANOFA, les effets simples et les contrastes. L'onglet **Puissance** aide à choisir l'effectif d'une étude.
+
+Commencez par des cellules équiprobables, puis ajoutez une interaction, et observez quelles lignes du tableau changent.
+:::
+
+## Comparer la structure entre les traitements
+
+Les deux valeurs *p* conditionnelles concernent deux hypothèses distinctes, une par traitement. Pour déterminer si le contraste *Aucune contre Marquée* diffère **entre** les traitements, il faut spécifier et tester directement cette différence. L’interaction globale examine l’ensemble des catégories. Pour une comparaison ciblée, on pourrait, par exemple, définir à l’avance un rapport de cotes entre les deux traitements dans le sous-tableau formé de *Aucune* et *Marquée*, en explicitant le périmètre ainsi retenu. Une exploration portant sur plusieurs contrastes demande de préciser comment on tient compte de la multiplicité.
+
+**Exercice 9.** Reproduisez le contraste conditionnel et le contraste marginal. Pour chacun, indiquez les effectifs comparés et écrivez une phrase qui en précise la portée. Expliquez ce qu’il faudrait tester pour comparer le contraste entre les traitements. [Voir le corrigé](corriges.qmd#corrige-9).

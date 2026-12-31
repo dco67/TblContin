@@ -1,0 +1,41 @@
+# Mesurer l’association et le gain de classement {#sec-indices}
+
+## Deux questions sur un même tableau
+
+Ouvrez **Cheveux et yeux → Quelle ampleur? · Indices**. Les trois premières cartes affichent un V de Cramér de **0,279**, un lambda de **0,234** pour classer les yeux à partir des cheveux et un lambda de **0,033** dans le sens inverse. Le V traite le tableau comme un ensemble. Les lambdas supposent que vous avez choisi une variable à classer et une règle de décision.
+
+Le chapitre 3 a montré que la case *Blond × Blue* contribue beaucoup au khi-deux total de 138,29. Le V prend en compte **toutes** les cases. Il vaut la racine carrée de ce khi-deux divisé par le produit de l’effectif total et du plus petit nombre de catégories moins un. Avec 592 étudiants et un tableau 4 × 4, cela donne **0,279**. La permutation des lignes ou des colonnes laisse le V inchangé. Pour préciser la forme de l’association, revenez aux profils ou aux résidus.
+
+Une expérience permet de voir pourquoi on rapporte le khi-deux à l’effectif. Si vous doublez toutes les cases, les marges, les attendus et le khi-deux doublent. Les profils restent identiques, ainsi que le V. Cette multiplication est une manipulation de calcul. Elle ne constitue pas un nouvel échantillon.
+
+## Appliquer la règle de la catégorie la plus fréquente
+
+Pour classer la couleur des yeux sans connaître celle des cheveux, attribuez **Brown** à tous les étudiants. C’est la catégorie la plus fréquente (220 cas). La règle classe correctement 220 étudiants et commet **372 erreurs**. Avec la couleur des cheveux, cherchez plutôt la catégorie d’yeux la plus fréquente dans chaque ligne.
+
+| Profil de cheveux | Total | Prédiction de la couleur des yeux | Bonnes réponses |
+|:---|---:|:---|---:|
+| Black | 108 | Brown | 68 |
+| Brown | 286 | Brown | 119 |
+| Red | 71 | Brown | 26 |
+| Blond | 127 | Blue | 94 |
+| Ensemble | 592 | | 307 |
+
+Il reste **285 erreurs**. Sur les 372 erreurs de départ, 87 sont évitées, soit **23,4 %**. Le dénominateur du lambda est le nombre d’erreurs de la règle de départ. Pour classer les cheveux à partir des yeux, reprenez le raisonnement **en colonne**. Les erreurs passent de **306 à 296**. Le lambda symétrique réunit les deux bilans, soit 97 erreurs évitées sur 678. Il vaut **0,143**.
+
+**Formulation possible.** « Dans ce tableau, connaître la couleur des cheveux réduit de 23,4 % les erreurs de classement de la couleur des yeux lorsque l’on prédit chaque fois la catégorie la plus fréquente du groupe. » Une validation indépendante serait nécessaire pour estimer la performance de cette règle sur de nouvelles observations.
+
+## Quand la catégorie prédite reste la même
+
+Importez **mode-satisfaction.csv** en **Tableau d’effectifs** avec le point-virgule. Les données sont fictives. La satisfaction élevée représente **30 %** des participants en présence, **15 %** en mode hybride et **5 %** à distance. Pourtant, **Moyenne** domine dans les trois lignes. Utiliser le mode de participation laisse **50 erreurs** pour classer la satisfaction, exactement comme la règle globale. Le **lambda vaut 0** dans ce sens alors que le **V vaut 0,249**.
+
+Dans **Autres indices d’association**, le tau de Goodman–Kruskal examine aussi la réduction des erreurs, mais avec une règle probabiliste. Chaque catégorie est tirée avec la probabilité donnée par sa proportion. Sans groupe, on utilise les proportions générales. Avec le groupe, on utilise le profil conditionnel. Si les proportions d’un groupe sont 0,2, 0,6 et 0,2, la probabilité attendue d’un classement correct avec cette règle est $0{,}2^2+0{,}6^2+0{,}2^2=0{,}44$. Le tau rapporte le gain à l’erreur attendue de départ. Dans *Cheveux et yeux*, il vaut **0,114** pour classer les yeux et **0,075** pour classer les cheveux.
+
+Le C de contingence et le T de Tschuprow emploient d’autres normalisations du khi-deux. Le C a un plafond qui dépend des dimensions du tableau. Dans un tableau carré, T et V sont égaux. Le phi signé est offert pour les tableaux 2 × 2. Sa valeur absolue égale le V et son signe dépend de l’ordre des catégories.
+
+## Comparer les ordres de deux variables
+
+Importez **scolarite-participation.csv** en **Tableau d’effectifs**. Les lignes vont du secondaire à l’université. Les colonnes vont de *Faible* à *Forte*. Cochez **Les deux variables sont ordonnées**. Chaque paire de personnes dont les niveaux diffèrent sur les deux variables peut être concordante ou discordante. Une personne du secondaire à participation faible et une personne de l’université à participation forte forment une paire concordante. Si la première participe fortement et la seconde faiblement, la paire est discordante.
+
+Le tableau compte **4 625 paires concordantes** et **825 discordantes**. Le gamma divise leur différence, 3 800, par leur total, 5 450. Il vaut **+0,697**. Pour le d de Somers qui décrit la participation à partir de la scolarité, on garde au dénominateur toutes les paires dont la scolarité diffère, y compris celles qui sont à égalité pour la participation. Le dénominateur devient 7 475 et l’indice vaut **+0,508**. Dans l’autre sens, il vaut **+0,507**. Les chiffres décrivent la concordance ordinale et sa direction.
+
+**Exercice 4.** Dans *Cheveux et yeux*, expliquez pourquoi la couleur des cheveux aide davantage à classer les yeux que l’inverse selon le lambda. Appuyez les deux lectures sur leurs nombres d’erreurs. Dans *Mode × Satisfaction*, expliquez comment les profils peuvent différer alors que le lambda pour classer la satisfaction est nul. [Voir le corrigé](corriges.qmd#corrige-4).

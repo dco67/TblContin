@@ -1,0 +1,41 @@
+# Glossaire
+
+**Effectif.** Nombre d’observations dans une catégorie ou une combinaison de catégories.
+
+**Marge.** Effectif total d’une ligne ou d’une colonne.
+
+**Profil.** Ensemble des proportions d’une variable à l’intérieur d’une catégorie de l’autre variable.
+
+**Effectif attendu sous l’indépendance.** Effectif calculé à partir des deux marges de la case et du total général.
+
+**Résidu de Pearson.** Écart entre l’effectif observé et l’effectif attendu, divisé par la racine carrée de l’attendu.
+
+**Contribution au khi-deux.** Carré du résidu de Pearson d’une case. La somme de ces contributions donne le khi-deux de Pearson non corrigé.
+
+**Strate.** Sous-ensemble défini par une catégorie d’une troisième variable, comme un département.
+
+**Tableau regroupé.** Tableau obtenu en additionnant les effectifs de toutes les strates, case par case.
+
+**Zéro structurel.** Case correspondant à une combinaison impossible compte tenu de la définition des variables ou du plan d’étude.
+
+**V de Cramér.** Mesure de l’écart à l’indépendance qui rapporte le khi-deux à l’effectif et aux dimensions du tableau.
+
+**Lambda.** Proportion d’erreurs de classement évitées lorsque la règle de la catégorie la plus fréquente utilise le groupe.
+
+**Inertie de l’AFC.** Mesure de dispersion des profils pondérés autour de leur profil moyen. L’inertie totale vaut le khi-deux de Pearson non corrigé divisé par l’effectif.
+
+**Contribution à un axe.** Part de l’inertie de l’axe attribuable à une catégorie de lignes ou de colonnes.
+
+**Cos² sur un plan.** Part de la distance au carré entre le point et le centre qui est représentée sur les axes affichés.
+
+**Score normalisé et coordonnée principale.** Le score normalisé est ramené à une échelle de référence. En AFC, sa multiplication par la valeur singulière de l’axe donne la coordonnée principale, à orientation commune.
+
+**Valeur p.** Probabilité, sous l’hypothèse nulle et les conditions du test, d’obtenir une statistique au moins aussi défavorable à cette hypothèse que celle observée.
+
+**Déviance résiduelle.** Mesure de l’écart d’ajustement d’un modèle par rapport au modèle saturé. La déviance du modèle d’indépendance vaut ici le G² du test de rapport de vraisemblance.
+
+**Modèle saturé.** Modèle qui dispose des termes nécessaires pour reproduire chaque effectif observé.
+
+**Effet simple.** Comparaison de la distribution d’une variable à l’intérieur d’une catégorie précise de l’autre variable.
+
+**Contraste.** Comparaison définie par des coefficients dont la somme est nulle. Un contraste marginal porte sur les totaux. Un contraste conditionnel porte sur les fréquences à l’intérieur d’un groupe.

@@ -1,0 +1,51 @@
+# Choisir, analyser et conclure {#sec-synthese}
+
+## Étude de cas avec le tableau Arthrite
+
+Vous devez expliquer à un collègue ce qu’apporte chaque méthode à l’analyse du tableau **Arthrite**. Dans **Source → Exemple**, choisissez **Arthrite**, puis ouvrez **Voir le tableau d’effectifs actif**. Les lignes correspondent au groupe et les colonnes au degré d’amélioration.
+
+| Groupe | Aucune | Légère | Marquée | Total |
+|:---|---:|---:|---:|---:|
+| Placebo | 29 | 7 | 7 | 43 |
+| Traitement | 13 | 7 | 21 | 41 |
+| Total | 42 | 14 | 28 | 84 |
+
+Pour chaque question, identifiez la sortie à consulter et notez une valeur à l’appui. Gardez le tableau actif pendant tout le parcours. Pour lire les tests, supposez que les observations sont indépendantes et que le plan de collecte autorise l’inférence envisagée.
+
+### 1. Décrire le contraste entre les profils
+
+Comparez la fréquence de l’amélioration marquée dans les deux groupes. Donnez les dénominateurs et exprimez l’écart en **points de pourcentage**. Comparez aussi les améliorations légères. L’écart entre les groupes est-il du même ordre pour ces deux catégories?
+
+### 2. Mesurer l’association et le gain de classement
+
+Donnez le V de Cramér. Pour classer l’amélioration, quelle catégorie prédiriez-vous en ignorant le groupe? Quelle catégorie prédiriez-vous dans chacun des groupes? Calculez combien d’erreurs de classement cette information évite dans le tableau. Expliquez la différence de lecture entre le V et le lambda.
+
+### 3. Lire la représentation des profils
+
+Examinez la carte AFC. Combien d’axes sont disponibles? Parmi les catégories d’amélioration, laquelle contribue le plus à l’axe? Comparez sa contribution et celle de *Légère*, puis regardez leur cos². Dans la vue **Dual scaling**, retrouvez l’opposition entre *Aucune* et *Marquée* dans le tableau des scores. Expliquez pourquoi les signes ou les distances numériques peuvent changer avec l’orientation et la normalisation.
+
+### 4. Tester et comparer les ajustements
+
+Relevez le plus petit attendu, le khi-deux de Pearson, le $G^2$ et les degrés de liberté. Rédigez la conclusion du test au seuil de 5 %. Ouvrez ensuite **Log-linéaire** : pour *Traitement × Marquée*, donnez les deux effectifs ajustés. Retrouvez le $G^2$ comme réduction de déviance entre les deux modèles.
+
+### 5. Préciser ce que compare un contraste
+
+Dans **ANOFA**, comparez *Aucune* et *Marquée* pour chaque traitement avec les poids **1, 0, -1**. Donnez les deux écarts signés et indiquez ce que teste chaque valeur *p*. Quelle hypothèse faudrait-il examiner pour décider si la comparaison diffère entre les traitements?
+
+## Rédiger une synthèse
+
+Rédigez un paragraphe de quatre à six phrases. Commencez par le contraste observé entre les profils, puis ajoutez une mesure d’association ou de classement. Faites suivre la conclusion du test global et expliquez le lien avec l’ajustement log-linéaire. Terminez par une phrase qui précise le périmètre du contraste ANOFA. Vous pouvez ajouter une phrase sur l’AFC si elle aide à comprendre quelles catégories structurent l’opposition.
+
+Relisez votre paragraphe en vérifiant trois éléments :
+
+- Chaque pourcentage renvoie à un dénominateur identifiable.
+- Chaque test est associé à l’hypothèse qu’il examine.
+- Chaque conclusion précise si elle porte sur le tableau entier, un groupe ou une comparaison entre groupes.
+
+[Voir le corrigé de l’étude de cas](corriges.qmd#corrige-10).
+
+## Transférer la démarche à un tableau stratifié
+
+Importez **berkeley-long.csv** comme au chapitre 2. Comparez les taux d’admission de l’ensemble à ceux du département A avec **Profils en colonne**. Rédigez deux phrases qui donnent le sens de l’écart et nomment leur périmètre. Expliquez ensuite pourquoi deux tests, l’un sur le tableau regroupé et l’autre dans le département A, ne répondraient pas à la même question, et ce qu’il faudrait pour examiner une variation de l’association d’un département à l’autre.
+
+[Voir le corrigé du transfert](corriges.qmd#corrige-transfert).

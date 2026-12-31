@@ -1,0 +1,39 @@
+# Une question avant une méthode {#sec-questions}
+
+## Poser une question à laquelle le tableau peut répondre
+
+Dans **Source → Exemple**, choisissez **Cheveux et yeux**, puis dépliez **Voir le tableau d’effectifs actif**. Les couleurs des cheveux sont en ligne et les couleurs des yeux en colonne. Le total général est 592.
+
+Commencez par « Parmi les étudiants aux cheveux blonds, quelle part a les yeux bleus? ». Le mot *parmi* délimite le groupe de référence. Cherchez la ligne **Blond** et divisez l’effectif de la case **Blue** par le total de cette ligne. Dans **Où sont les écarts? · Profils**, l’affichage **Profils en ligne** effectue ce calcul pour chaque case.
+
+Vous pouvez partir de cette même case pour formuler d’autres questions. Combien d’observations s’y trouveraient dans un tableau d’indépendance qui conserve les marges? Est-ce la case qui contribue le plus au khi-deux de Pearson? La réponse à la première question est un effectif de référence. La réponse à la seconde demande de comparer les contributions de toutes les cases.
+
+## Les questions offertes par l’atelier
+
+| Si vous voulez savoir… | Ouvrez… | Lisez en priorité… |
+|:-----------------------|:--------|:------------------|
+| Quelles catégories diffèrent et où se concentrent les écarts à l’indépendance? | **Profils** | Les pourcentages conditionnels, les attendus et les résidus. |
+| Quelle est l’ampleur de l’association ou le gain de classement? | **Indices** | Le V de Cramér ou le lambda dans le sens du classement. |
+| Quels profils se ressemblent? | **AFC** | Les distances dans une même famille, la part d’inertie et les cos². |
+| Quelles catégories s’opposent dans une solution? | **Dual scaling** | Les scores des catégories et leur normalisation. |
+| Les écarts observés sont-ils compatibles avec l’indépendance? | **Tests** | La statistique de test, la valeur *p* et les conditions d’application. |
+| Que change le terme d’association? | **Log-linéaire** | Les effectifs ajustés et la réduction de déviance. |
+| Quelles fréquences comparer à l’intérieur d’un groupe ou dans l’ensemble? | **ANOFA** | Les effets simples et les contrastes correspondant à la comparaison. |
+
+Un même résultat peut intervenir dans plusieurs vues. Le khi-deux de Pearson sert de somme des écarts dans **Profils**, entre dans le calcul du V et de l’inertie AFC, et devient une statistique de test dans **Tests**. Dans la vue **Tests**, le calcul est accompagné d’une distribution de référence et d’une valeur *p*. C’est ce cadre qui permet de discuter la compatibilité des données avec l’indépendance.
+
+## Trois formulations pour trois tâches
+
+**Décrire.** « Dans le tableau, 74,0 % des étudiants aux cheveux blonds ont les yeux bleus, contre 18,5 % des étudiants aux cheveux noirs. » La conclusion donne le sens et l’ampleur d’un contraste observé.
+
+**Représenter.** « Sur le plan AFC, je compare les positions de *Blond* et de *Black* parmi les points-lignes. » Pour compléter cette lecture, il faudra vérifier la qualité de représentation des deux points, puis retourner aux profils pour donner un sens à leur opposition.
+
+**Tester.** « Le test global examine l’hypothèse d’indépendance entre les deux variables. » Une conclusion inférentielle exige aussi de vérifier les conditions du test, notamment l’indépendance des observations. Les données d’une classe, d’un recensement ou d’un échantillon ne justifient pas automatiquement la même portée.
+
+## Manipulation guidée
+
+1. Gardez **Cheveux et yeux** et ouvrez **Profils**. Repérez la ligne *Blond*, puis passez aux **Profils en colonne**. Comparez les deux pourcentages de la case *Blond × Blue*.
+2. Ouvrez **Indices**. Repérez le V de Cramér. Demandez-vous laquelle des deux sorties permet de dire *dans quel groupe* les yeux bleus sont plus fréquents.
+3. Ouvrez **Tests**. Retrouvez le titre « Khi-deux de Pearson, non corrigé », puis repérez la valeur *p*. Identifiez ce que l’écran ajoute à la comparaison descriptive.
+
+**Exercice 1.** Associez chacun de ces objectifs à une vue. a) Estimer la réduction des erreurs de prédiction de la couleur des yeux dans le tableau. b) Repérer les profils de couleurs d’yeux qui se ressemblent. c) Déterminer le nombre attendu d’étudiants aux cheveux blonds et aux yeux bleus si les variables étaient indépendantes, à marges observées. d) Examiner la compatibilité de l’écart global avec cette hypothèse. Écrivez un résultat que vous chercheriez dans chaque vue. [Voir le corrigé](corriges.qmd#corrige-1).

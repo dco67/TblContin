@@ -1,0 +1,49 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - donnees/
+
+book:
+  sidebar:
+    header: "[🖥️ Ouvrir l’application](https://shiny.dcstats.org/TblContin/){.lien-app target=\"_blank\" style=\"display: inline-block; font-size: 1.05rem; font-weight: 600; line-height: 1.4; padding: .45rem .8rem; border-radius: .4rem; background: #0a58ca; color: #fff; text-decoration: none;\"}"
+  title: "Un même tableau, plusieurs questions"
+  author: "Daniel Coulombe"
+  subtitle: "Atelier d’analyse des tableaux de contingence"
+  output-file: "Un_meme_tableau_manuel"
+  cover-image: figures/couverture.png
+  cover-image-alt: "Couverture du manuel Un même tableau, plusieurs questions, avec une grille de seize cases en bleu et orange."
+  chapters:
+    - index.qmd
+    - 01-questions.qmd
+    - 02-tableau-actif.qmd
+    - 03-profils-et-ecarts.qmd
+    - 04-indices.qmd
+    - 05-afc.qmd
+    - 06-dual-scaling.qmd
+    - 07-tests-independance.qmd
+    - 08-modeles-log-lineaires.qmd
+    - 09-anofa.qmd
+    - 10-synthese.qmd
+    - conclusion.qmd
+  appendices:
+    - corriges.qmd
+    - glossaire.qmd
+    - references.qmd
+
+lang: fr
+toc: true
+toc-depth: 2
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+  typst:
+    papersize: us-letter
+    fontsize: 11pt
+    margin:
+      x: 0.84in
+      y: 0.74in
+  epub:
+    toc: true
+    css: epub.css

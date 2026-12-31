@@ -1,0 +1,9 @@
+# Références
+
+- R Core Team. [Hair and Eye Color of Statistics Students](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html). Documentation du jeu *HairEyeColor* dans R.
+- R Core Team. [Student Admissions at UC Berkeley](https://search.r-project.org/R/refmans/datasets/html/UCBAdmissions.html). Documentation du jeu *UCBAdmissions* dans R.
+- R Core Team. [Pearson’s Chi-squared Test for Count Data](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html). Documentation de la fonction *chisq.test*.
+- Bickel, P. J., Hammel, E. A. et O’Connell, J. W. (1975). Sex Bias in Graduate Admissions: Data from Berkeley. *Science*, 187(4175), 398–404. [DOI](https://doi.org/10.1126/science.187.4175.398)
+- Greenacre, M. (2017). *Correspondence Analysis in Practice*, 3e éd. Chapman & Hall/CRC. [Éditeur](https://www.routledge.com/Correspondence-Analysis-in-Practice/Greenacre/p/book/9781498731775).
+- Clavel, J. G., Nishisato, S., de la Banda, R. et Pita, A. [Documentation du package dualScale](https://cran.r-project.org/package=dualScale).
+- Laurencelle, L. et Cousineau, D. (2023). Analysis of frequency data: The ANOFA framework. *The Quantitative Methods for Psychology*, 19(2), 173–193. [Article](https://doi.org/10.20982/tqmp.19.2.p173).

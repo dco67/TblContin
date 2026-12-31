@@ -1,0 +1,41 @@
+# Comparer l’AFC et le dual scaling {#sec-dual}
+
+## Quantifier les catégories
+
+Gardez **Cheveux et yeux** comme exemple et ouvrez **Comment quantifier? · Dual scaling**. La première solution attribue à chaque catégorie une valeur numérique, ou **score**. Dans un tableau de contingence, ce calcul cherche à faire ressortir une association entre les scores de lignes et de colonnes pondérés par les effectifs observés. Les solutions suivantes décrivent des aspects supplémentaires de cette association.
+
+Choisissez **2** dans **Nombre de solutions**. Les deux tableaux présentent les scores **normalisés** de chaque famille. Repérez les extrêmes de la première solution dans chaque tableau.
+
+| Famille | Catégorie à une extrémité | Catégorie à l’autre extrémité |
+|:---|:---|:---|
+| Cheveux | Black : −1,104 | Blond : +1,828 |
+| Yeux | Brown : −1,077 | Blue : +1,198 |
+
+Une solution peut être orientée dans le sens inverse sur une autre installation. L’ordre complet des catégories s’inverse alors dans les deux familles. Les oppositions entre catégories subsistent.
+
+## Comparer les cartes et leurs échelles
+
+Dépliez **Carte du dual scaling**. La carte combine les **scores normalisés des lignes** et les **scores projetés des colonnes**. Le tableau des coefficients des colonnes affiche cependant les scores normalisés. Si vous lisez **+1,198** pour *Blue* dans le tableau, regardez son abscisse sur la carte : elle est proche de **+0,547**. Les deux nombres se rapportent à la même solution, avec des normalisations différentes.
+
+![Carte du dual scaling. Les deux familles de points utilisent des échelles différentes.](figures/dual.png){width=83%}
+
+La carte AFC de l’atelier emploie les **coordonnées principales** pour les deux familles. Le lien peut se vérifier en multipliant un score normalisé par la **valeur singulière** du même axe, à orientation commune. Cette valeur est la racine carrée de l’inertie de l’axe. Pour la première solution, elle vaut environ **0,457**. Le score normalisé de *Blond*, **+1,828**, donne donc une coordonnée principale d’environ **+0,835**. Le même calcul appliqué à *Blue* donne **+0,547**.
+
+| Catégorie | Score normalisé du dual scaling, solution 1 | Abscisse sur sa carte | Coordonnée principale en AFC |
+|:---|---:|---:|---:|
+| Blond, ligne | +1,828 | +1,828 | +0,835 |
+| Blue, colonne | +1,198 | +0,547 | +0,547 |
+
+Pour comparer les deux représentations, commencez par une opposition **dans une famille**. Vérifiez ensuite l’échelle et l’orientation de l’axe. Dans cet exemple, la solution 2 du dual scaling est orientée à l’inverse de l’axe 2 de l’AFC reproduite au chapitre précédent. *Red* et *Green* restent du même côté sur cette deuxième dimension, et le profil *Red* comporte 14 yeux verts, contre environ 7,68 attendus sous l’indépendance. Le retour au tableau permet de donner un sens à l’opposition.
+
+::: {.callout-note title="🖥️ Pour expérimenter : Mise à l'échelle duale"}
+L'application [Mise à l'échelle duale](https://shiny.dcstats.org/DualScaling/){target="_blank"} est consacrée à cette méthode. Outre les tableaux de contingence, elle analyse des **choix multiples**, des **comparaisons par paires** et des **classements**.
+
+L'onglet **Cas pédagogiques** présente un exemple commenté pour chaque type de données. Commencez par **Tableau de contingence**, qui relie le mode de transport à la satisfaction au travail, et reliez les scores de chaque famille à leur position sur la carte.
+:::
+
+## Choisir combien de solutions examiner
+
+Pour une première lecture, examinez les scores de la solution 1. Ajoutez la solution 2 lorsque vous voulez représenter un aspect que la première résume peu. Avec **Arthrite**, une seule solution est disponible : comparez les scores dans les tableaux, puis passez à l’AFC pour voir la représentation horizontale. Dans un tableau avec plus d’une dimension, la carte du dual scaling affiche les deux premières solutions lorsque vous en demandez au moins deux.
+
+**Exercice 6.** Expliquez pourquoi *Blond* se lit près de +1,828 sur la première solution du dual scaling et près de +0,835 sur le premier axe de l’AFC. Retrouvez les deux nombres dans l’application et vérifiez par le calcul. Expliquez ensuite pourquoi une inversion du deuxième axe ne contredit pas la lecture de *Red* et *Green*. [Voir le corrigé](corriges.qmd#corrige-6).

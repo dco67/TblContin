@@ -1,0 +1,72 @@
+# Corrigés
+
+## Exercice 1 {#corrige-1}
+
+| Objectif | Vue | Résultat à chercher |
+|:---------|:----|:-------------------|
+| a) Réduction des erreurs de classement | **Indices** | Le lambda dans le sens *classer les yeux à partir des cheveux* et les nombres d’erreurs avant et après utilisation du groupe. |
+| b) Ressemblance entre profils | **AFC** | La distance entre deux points-lignes bien représentés sur le plan. Une lecture des profils en ligne aide à comprendre cette distance. |
+| c) Effectif de référence dans une case | **Profils → Effectifs attendus** | Pour *Blond × Blue*, 46,12 observations attendues à marges observées. |
+| d) Compatibilité de l’écart global avec l’indépendance | **Tests** | La statistique de Pearson ou $G^2$, les degrés de liberté, la valeur *p* et le diagnostic des effectifs attendus. |
+
+## Exercice 2 {#corrige-2}
+
+Dans le département A, les femmes représentent $108/(825+108) = 11{,}6\,\%$ des candidatures. Le dénominateur compte toutes les candidatures du département. Parmi les candidatures de femmes, $89/108 = 82{,}4\,\%$ sont admises. Le dénominateur compte alors seulement les candidatures de femmes. Le premier calcul décrit la **composition** du groupe. Le second décrit le **résultat d’admission** au sein d’un sous-groupe.
+
+## Exercice 3 {#corrige-3}
+
+Parmi les 108 étudiants aux cheveux noirs, 68 ont les yeux bruns. Le pourcentage en ligne est $68/108 = 63{,}0\,\%$. Dans l’ensemble, $220/592 = 37{,}2\,\%$ des étudiants ont les yeux bruns. À marges observées, on attend environ $108\times220/592 = 40{,}14$ étudiants dans la case en cas d’indépendance. En divisant $68-40{,}14$ par la racine carrée de $40{,}14$, on obtient un résidu de Pearson d’environ **+4,40**.
+
+Formulation possible : « Les yeux bruns représentent 63,0 % du profil des étudiants aux cheveux noirs, contre 37,2 % dans le tableau d’ensemble. La case compte 68 observations, contre 40,14 dans le tableau d’indépendance. »
+
+## Exercice 4 {#corrige-4}
+
+Pour les yeux, le nombre d’erreurs passe de 372 à 285, soit **87 / 372 = 23,4 %** d’erreurs évitées. Pour les cheveux, il passe de 306 à 296, soit **10 / 306 = 3,3 %**. Les règles n’utilisent pas la même catégorie de départ et les groupes dans lesquels elles cherchent la catégorie la plus fréquente sont différents.
+
+Dans le tableau *Mode × Satisfaction*, les proportions de satisfaction élevée diffèrent (30 % en présence, 15 % en hybride, 5 % à distance). La catégorie *Moyenne* reste la prédiction de chacune des règles par groupe. Le nombre d’erreurs reste donc à 50. Le V tient compte de l’ensemble des écarts à l’indépendance, ce qui lui donne une valeur positive.
+
+## Exercice 5 {#corrige-5}
+
+Le cos² de *Red* sur le plan 1–2 est **0,945**, tandis que sa contribution à l’axe 1 vaut seulement **0,96 %**. Le point est bien représenté sur le plan surtout grâce à l’axe 2. Avec l’axe 1 seul, son cos² tombe à **0,133**. Sur l’axe 2, *Red* contribue pour **55,13 %** à l’inertie des lignes et *Green* pour **55,91 %** à celle des colonnes.
+
+Dans *Red × Green*, l’attendu est **71 × 64 / 592 ≈ 7,68** et l’observé est **14**. Le résidu de Pearson est d’environ **+2,28**. Cet excès par rapport à l’indépendance aide à comprendre le rôle de cette combinaison sur le second axe.
+
+## Exercice 6 {#corrige-6}
+
+Le premier nombre est un **score normalisé** de ligne et le second est une **coordonnée principale**. À orientation commune, multiplier **1,828** par la valeur singulière du premier axe, environ **0,457**, donne **0,835** après arrondissement. La même opération sur le score normalisé de *Blue* est déjà appliquée dans la carte du dual scaling, car la carte projette les colonnes.
+
+L’inversion de l’axe 2 change simultanément tous ses signes. Les deux catégories changent de côté ensemble et l’opposition entre les groupes demeure la même. Dans le tableau, la case *Red × Green* conserve le même effectif et le même résidu.
+
+## Exercice 7 {#corrige-7}
+
+Sous l’indépendance, chaque groupe compte **2,5** réponses *Oui* et **7,5** réponses *Non* attendues. La moitié des attendus est inférieure à 5, ce qui déclenche l’avertissement sur l’approximation. Une phrase descriptive serait : « Dans ce petit tableau, 10 % des membres du groupe A ont répondu *Oui*, contre 40 % dans le groupe B, soit 30 points de pourcentage d’écart. »
+
+Pour *Cheveux et yeux*, le *p* < 0,001 concerne l’hypothèse d’indépendance entre les deux couleurs. La comparaison se fait sur l’ensemble du tableau sous les conditions du test. L’ampleur d’un contraste particulier se décrit avec ses deux pourcentages.
+
+## Exercice 8 {#corrige-8}
+
+Pour *Traitement × Marquée*, le total de la ligne vaut 41 et le total de la colonne, 28. L’ajustement sous l’indépendance est **41 × 28 / 84 = 13,67** à l’arrondi près. Dans le modèle saturé, l’ajustement est **21**, l’effectif observé. En ajoutant le terme d’association, la déviance passe de **13,53** à **0** sur une différence de **2 degrés de liberté**. Dans **Tests**, **Rapport de vraisemblance G²** affiche la même statistique globale. Le khi-deux de Pearson vaut **13,06** et repose sur un autre calcul.
+
+## Exercice 9 {#corrige-9}
+
+Avec les poids **1, 0, -1**, le contraste **conditionnel** compare 29 à 7 sous placebo et 13 à 21 sous traitement. Les différences signées valent respectivement **+22** et **−8**. Les deux valeurs *p* évaluent chacune l’égalité des deux fréquences à l’intérieur du groupe correspondant. Le contraste **marginal** compare 42 à 28 en regroupant les traitements. La différence vaut **+14**, avec *p* ≈ **0,09445**.
+
+Pour comparer le contraste entre les traitements, il faut définir directement une mesure de la différence entre groupes. Par exemple, dans le sous-tableau *Aucune–Marquée*, le rapport *Aucune/Marquée* vaut **29/7** sous placebo et **13/21** sous traitement. On peut comparer formellement ces rapports par un rapport de cotes dans ce sous-tableau. Cette démarche suppose de justifier la sélection des catégories et le test utilisé.
+
+## Exercice 10 {#corrige-10}
+
+**Profils.** Dans **Profils en ligne**, l’amélioration marquée représente 21/41 = **51,2 %** sous traitement et 7/43 = **16,3 %** sous placebo. L’écart calculé avec les fractions exactes est de **34,9 points**. Pour l’amélioration légère, les proportions sont 7/41 et 7/43, soit **17,1 %** contre **16,3 %**. L’écart est d’environ **0,8 point**.
+
+**Indices.** Le **V vaut 0,394**. Pour classer l’amélioration sans connaître le groupe, on choisit *Aucune*, soit 42 erreurs sur 84. Avec le groupe, on choisit *Aucune* sous placebo et *Marquée* sous traitement : 29 + 21 = 50 bonnes réponses, donc 34 erreurs. Le **lambda vaut 8/42 = 0,190**. Le V résume l’écart global à l’indépendance. Le lambda indique le gain obtenu avec une règle de classement pour la variable cible.
+
+**AFC et dual scaling.** Le tableau 2 × 3 présente un seul axe non nul. *Marquée* contribue à **58,88 %** de l’inertie de l’axe parmi les colonnes, contre **0,06 %** pour *Légère*. Leur cos² vaut **1** puisque toute la distance au centre est représentée sur le seul axe. La contribution de *Légère* reste faible car elle se situe près du centre. Le dual scaling donne également des scores opposés à *Aucune* et *Marquée* sur sa seule solution. Une inversion de signe conserve l’opposition. La normalisation change l’échelle.
+
+**Tests et modèle.** Le plus petit attendu est **6,83**. Pour deux degrés de liberté, Pearson donne **13,06** et le rapport de vraisemblance donne **13,53**. Les deux valeurs *p* sont inférieures à 0,05. Sous les conditions du test, on rejette l’indépendance entre groupe et amélioration. L’attendu de *Traitement × Marquée* vaut **13,67** sous l’indépendance. Le saturé ajuste **21**. La réduction de déviance vaut **13,53**, le $G^2$ brut.
+
+**ANOFA.** Avec les poids demandés, les écarts *Aucune moins Marquée* valent **+22** sous placebo et **−8** sous traitement. Les valeurs *p* de **0,000163** et **0,171508** testent l’égalité des deux fréquences dans leur groupe respectif. Pour examiner si la comparaison diffère entre les groupes, il faut tester directement une différence entre groupes, par exemple l’égalité des cotes *Aucune/Marquée* dans le sous-tableau de ces deux catégories. Le contraste conditionnel affiché dans l’atelier ne réalise pas ce test entre groupes.
+
+**Exemple de synthèse.** « Dans le tableau Arthrite, 51,2 % des 41 patients traités présentent une amélioration marquée, contre 16,3 % des 43 patients sous placebo. Le V de Cramér est de 0,394, et utiliser le groupe évite 8 des 42 erreurs de classement de l’amélioration. Sous les conditions du test, le rapport de vraisemblance rejette l’indépendance au seuil de 5 %, avec G² = 13,53 et 2 degrés de liberté. Le passage du modèle d’indépendance au modèle saturé réduit la déviance de 13,53 et fait passer l’ajustement de la case Traitement × Marquée de 13,67 à 21. Le contraste ANOFA Aucune–Marquée compare ces deux fréquences séparément dans chacun des traitements. »
+
+## Transfert avec les admissions à Berkeley {#corrige-transfert}
+
+Dans l’ensemble des départements, le taux d’admission est de **44,5 %** parmi les candidatures d’hommes et de **30,4 %** parmi les candidatures de femmes. Dans le département A, il est de **62,1 %** parmi les candidatures d’hommes et de **82,4 %** parmi les candidatures de femmes. L’association regroupée inclut les différences de répartition des candidatures entre départements. L’association dans le département A porte sur un seul tableau conditionnel. Pour examiner une variation entre départements, il faudrait intégrer le département dans une analyse commune, par exemple examiner l’interaction à trois facteurs dans un modèle log-linéaire.

@@ -1,0 +1,6 @@
+:root { --bs-link-color: #125965; }
+h1, h2, h3 { color: #153f4c; }
+p, li { line-height: 1.62; }
+table { font-variant-numeric: tabular-nums; }
+figcaption { color: #374c57; }
+pre { border-left: 3px solid #248482; }

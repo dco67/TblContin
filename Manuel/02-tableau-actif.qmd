@@ -1,0 +1,69 @@
+# Préparer le tableau actif {#sec-tableau-actif}
+
+## Vérifier ce que compte une observation
+
+Avant l’import, écrivez ce que représente une observation. Dans **Cheveux et yeux**, une observation représente un étudiant inscrit dans une seule catégorie de cheveux et une seule catégorie d’yeux. Dans **Admissions à Berkeley**, les effectifs comptent des candidatures classées par résultat, sexe et département. La conclusion doit nommer cette unité.
+
+Une case **0** signifie que la combinaison est possible dans le tableau et qu’aucune observation n’y figure. Une case laissée vide en saisie signale une valeur à vérifier. Si une combinaison est impossible par définition, le tableau possède un zéro structurel. Le modèle qui répartit les effectifs selon les deux marges lui attribuerait malgré tout un attendu positif. Les calculs ordinaires de l’atelier ne modélisent pas cette contrainte.
+
+## Choisir la source et nommer les catégories
+
+Pour travailler avec un tableau intégré, choisissez **Source → Exemple**. Le nom affiché dans l’en-tête précise les variables. **Titanic**, par exemple, croise la classe ou l’appartenance à l’équipage avec le sexe. Le tableau ne contient pas le statut de survie.
+
+Pour saisir vos propres comptes, choisissez **Saisie manuelle**. Entrez le nombre de lignes et de colonnes, puis ouvrez **Nommer les catégories**. Séparez les noms par des points-virgules dans chacun des deux champs. La grille est préremplie pour faciliter la prise en main. Remplacez les cellules par vos données, ou collez votre bloc numérique après avoir ajusté les dimensions. Chaque ligne et chaque colonne doit contenir au moins une observation pour être utilisée dans l’analyse.
+
+Si les deux variables sont ordinales, placez les catégories du niveau le plus bas au plus élevé avant de cocher **Les deux variables sont ordonnées**. Après un import brut ou long, l’application utilise l’ordre de première apparition des catégories. Un ordre alphabétique ou un ordre de saisie arbitraire peut changer la lecture d’un coefficient ordinal.
+
+## Importer un CSV et contrôler le résultat
+
+Dans **Source → Fichier CSV**, choisissez le format et le séparateur. L’application affiche une description, un exemple et le bouton **Télécharger ce modèle CSV**. Pour obtenir la même structure avec les fichiers de ce chapitre, choisissez le point-virgule.
+
+| Structure du CSV | Ce que représente une ligne | Exemple |
+|:-----------------|:----------------------------|:--------|
+| **Tableau d’effectifs** | Une catégorie de la variable en ligne. | Placebo;2;1;1 |
+| **Données brutes** | Une observation, avec ses catégories. | Placebo;Aucune |
+| **Effectifs en format long** | Une combinaison de catégories avec son effectif. | Placebo;Aucune;2 |
+
+En **tableau d’effectifs**, le premier champ de la ligne identifie la catégorie et les nombres suivants sont les effectifs. L’en-tête indique les catégories des colonnes. N’ajoutez aucune marge au fichier. L’application calcule les totaux.
+
+En **données brutes**, choisissez quelle variable va en ligne et quelle variable va en colonne. En **format long**, désignez aussi la colonne des effectifs. Lorsque deux lignes du fichier long représentent la même combinaison parmi les variables sélectionnées, leurs poids sont additionnés.
+
+### Manipulation guidée avec trois fichiers équivalents
+
+Les fichiers **arthrite-tableau.csv**, **arthrite-brut.csv** et **arthrite-long.csv** sont dans le dossier **donnees** qui accompagne le livre. Ce sont **huit observations fictives**, distinctes des 84 patients de l’exemple intégré **Arthrite**. Les trois fichiers doivent produire la même grille.
+
+| Traitement | Aucune | Légère | Marquée | Total |
+|:-----------|-------:|-------:|--------:|------:|
+| Placebo | 2 | 1 | 1 | 4 |
+| Traitement | 1 | 1 | 2 | 4 |
+| Total | 3 | 2 | 3 | 8 |
+
+Importez les fichiers un à un. Pour les fichiers brut et long, placez **Traitement** en ligne et **Amelioration** en colonne. En format long, sélectionnez **Effectif** comme poids. Les deux lignes *Traitement;Marquée;1* du fichier long donnent ensemble la case **Traitement × Marquée = 2**.
+
+Après l’import, vérifiez les noms des axes, le nombre de catégories et l’effectif total. Si tout apparaît dans une seule colonne, vérifiez d’abord le séparateur. Si le total est inattendu, repérez les marges ajoutées dans un fichier matriciel ou les répétitions dans un fichier long.
+
+## Saisir plusieurs strates
+
+Si vous partez de tables déjà compilées, cochez **Ajouter une troisième variable** dans **Saisie manuelle**. Donnez un nom à la variable et saisissez ses catégories séparées par des points-virgules. Dans **Tableau à saisir**, choisissez une strate et complétez sa grille. Les grilles partagent les mêmes axes. Quand vous cochez **Analyser toutes les strates regroupées**, la grille visible reste celle de la strate sélectionnée, tandis que les résultats portent sur la somme des grilles. L’en-tête du tableau actif indique le périmètre utilisé.
+
+Le bouton **Télécharger le tableau actif** exporte les effectifs actuellement analysés. Pour conserver plusieurs strates dans un même fichier, utilisez un CSV brut ou long avec la troisième variable.
+
+## Stratifier avec les admissions à Berkeley
+
+L’exemple intégré **Admissions à Berkeley** regroupe les six départements. Pour reproduire l’agrégat et examiner les départements dans la même session, importez **berkeley-long.csv** en **Effectifs en format long**. Sélectionnez **Admission** en ligne, **Sexe** en colonne, **Effectif** comme poids et **Departement** comme troisième variable. Le fichier contient les 24 combinaisons du jeu **UCBAdmissions**. [Documentation de R](https://search.r-project.org/R/refmans/datasets/html/UCBAdmissions.html)
+
+1. Dans **Tableau par Departement**, laissez **Toutes strates regroupées**. Le total est **4 526**.
+2. Choisissez **Profils en colonne**. Dans la ligne **Admitted**, vous lisez le nombre d’admissions rapporté au total de candidatures du sexe affiché.
+3. Sélectionnez **A**, puis **C**. Gardez le même affichage et identifiez le sens de la comparaison pour chaque département.
+
+| Périmètre | Hommes admis | Femmes admises |
+|:----------|-------------:|---------------:|
+| Ensemble | 1 198 / 2 691 = 44,5 % | 557 / 1 835 = 30,4 % |
+| Département A | 512 / 825 = 62,1 % | 89 / 108 = 82,4 % |
+| Département C | 120 / 325 = 36,9 % | 202 / 593 = 34,1 % |
+
+Le taux d’ensemble de chaque sexe est une moyenne des taux départementaux **pondérée par les candidatures de ce sexe**. Les répartitions entre départements diffèrent. Les chiffres de l’ensemble et du département A peuvent donc donner des comparaisons de sens opposé, tandis que le département C présente un faible écart dans le même sens que l’ensemble. Pour une phrase descriptive, nommez le périmètre. Pour une conclusion sur les pratiques d’admission, il faudrait examiner le contexte et les variables que le tableau ne contient pas.
+
+L’atelier applique ses méthodes au **tableau à deux variables actif**, dans une strate ou après regroupement. Une analyse log-linéaire intégrant le département comme troisième facteur demanderait un modèle différent.
+
+**Exercice 2.** Reprenez le département A. Calculez la part des femmes dans les candidatures de ce département, puis le taux d’admission des femmes dans ce même département. Indiquez le dénominateur de chaque calcul et expliquez pourquoi les résultats diffèrent. [Voir le corrigé](corriges.qmd#corrige-2).
